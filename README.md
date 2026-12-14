@@ -14,6 +14,7 @@
 - [Models](#-models)
 - [Experimental Protocol](#-experimental-protocol)
 - [Key Results](#-key-results)
+- [Power BI Dashboard](#-power-bi-dashboard)
 - [Project Structure](#-project-structure)
 - [Tech Stack](#-tech-stack)
 
@@ -66,6 +67,24 @@ The pipeline goes: topology analysis → signal decomposition → common benchma
 <img src="results/combined/politifact/bert/all_models_comparison.png" width="700" alt="Model comparison – PolitiFact" />
 <img src="results/combined/gossipcop/bert/all_models_comparison.png" width="700" alt="Model comparison – GossipCop" />
 
+## 📈 Power BI Dashboard
+<img src="powerbi/dashboard.png" width="900" alt="Power BI dashboard: F1 and ROC-AUC by model and dataset, mean ROC curves on PolitiFact and GossipCop" />
+
+Built in Power BI Desktop from the combined result files in [`results/combined/`](results/combined/). These cover the **four GNN baselines in `src/models/`** (GraphSAGE, shown as GNN-SAGE, plus GCNFN, BiGCN and GNN-CL) with BERT features, not the full 8-model comparison of the paper, so the numbers differ from the Key Results above.
+
+- **GossipCop is the easier dataset:** every baseline reaches F1 ≥ 0.916 and ROC-AUC ≥ 0.970; GraphSAGE is best (F1 0.969, AUC 0.994).
+- **PolitiFact separates the models:** BiGCN, GCNFN and GraphSAGE reach F1 0.795–0.810 and AUC 0.872–0.894, while GNN-CL falls to F1 0.637 and AUC 0.669, which is also visible in its lower ROC curve.
+
+<details>
+<summary><b>Open the dashboard in Power BI Desktop</b></summary>
+
+The dashboard is a **Power BI Project** ([`powerbi/FakeNewsGNN.pbip`](powerbi/)): the semantic model (TMDL) and the report (PBIR) are plain-text files, so every change shows up as a normal Git diff. It reads only the small CSV extracts in [`powerbi/data/`](powerbi/data/).
+
+1. Install Power BI Desktop and turn on the Power BI Project (PBIP), TMDL and PBIR options under *File → Options and settings → Options → Preview features* (newer versions may already have them on).
+2. Open `powerbi/FakeNewsGNN.pbip`.
+3. *Home → Transform data → Edit parameters* → set **DataFolder** to the full path of this repo's `powerbi\data\` folder (keep the trailing `\`), then click **Refresh**.
+</details>
+
 ## 📁 Project Structure
 ```text
 notebooks/
@@ -82,7 +101,7 @@ paper/                        # Final paper (PDF)
 ```
 
 ## 🛠 Tech Stack
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white) ![PyG](https://img.shields.io/badge/PyTorch_Geometric-3C2179?style=for-the-badge&logo=pyg&logoColor=white) ![BERT](https://img.shields.io/badge/BERT_embeddings-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![Jupyter](https://img.shields.io/badge/jupyter-%23FA0F00.svg?style=for-the-badge&logo=jupyter&logoColor=white)
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white) ![PyG](https://img.shields.io/badge/PyTorch_Geometric-3C2179?style=for-the-badge&logo=pyg&logoColor=white) ![BERT](https://img.shields.io/badge/BERT_embeddings-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![Jupyter](https://img.shields.io/badge/jupyter-%23FA0F00.svg?style=for-the-badge&logo=jupyter&logoColor=white) ![Power BI](https://img.shields.io/badge/power_bi-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
 
 ---
 *Forked from [vinhngk5/graph-fake-news-detection](https://github.com/vinhngk5/graph-fake-news-detection) (co-author's repository).*

@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\asus\github_portfolio\graph-fake-news-detection\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a4b82e91-a4b3-6020-cf0d-5515eda8b138
+
+	annotation PBI_ResultType = Text
+

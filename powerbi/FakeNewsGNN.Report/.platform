@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "FakeNewsGNN"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ab64e62f-fb39-e439-1c02-d084d2b4f7e0"
+  }
+}
