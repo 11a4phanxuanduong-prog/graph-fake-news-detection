@@ -64,6 +64,8 @@ The pipeline goes: topology analysis → signal decomposition → common benchma
 
 💡 **Takeaway:** more complex adaptive routing is **not automatically better**. Dataset characteristics decide which evidence matters. Ablation and robustness results are therefore read as *sensitivity analyses*, not as proof that adaptive routing is beneficial.
 
+The figures below compare the 4 GNN baselines from `results/combined/` (not the full 8-model benchmark above).
+
 <img src="results/combined/politifact/bert/all_models_comparison.png" width="700" alt="Model comparison – PolitiFact" />
 <img src="results/combined/gossipcop/bert/all_models_comparison.png" width="700" alt="Model comparison – GossipCop" />
 
